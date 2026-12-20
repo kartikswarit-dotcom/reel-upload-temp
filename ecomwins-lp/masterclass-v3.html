@@ -24,7 +24,8 @@ img{max-width:100%;height:auto;display:block}
 section{padding:72px 0}
 .sec-dark{background:var(--ink);color:#fff}
 .sec-soft{background:var(--soft)}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 13px Inter;color:var(--em);background:var(--em2);border-radius:99px;padding:6px 12px;margin-bottom:14px}
+.eyebrow{display:none}
+.eyebrow-x{display:inline-flex;align-items:center;gap:8px;font:700 13px Inter;color:var(--em);background:var(--em2);border-radius:99px;padding:6px 12px;margin-bottom:14px}
 .sec-dark .eyebrow{background:rgba(15,157,107,.16);color:#5fe0ad}
 .h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
 .lead{color:var(--mut);font-size:17px;max-width:640px}
@@ -65,14 +66,30 @@ section{padding:72px 0}
 .proofchips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:16px}
 .proofchips span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:500}
 .proofchips b{color:var(--em)}
-.det{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px;text-align:left}
-.det div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center}
-.det i{grid-row:span 2;font-style:normal;font-size:20px;width:38px;height:38px;border-radius:10px;background:var(--em2);display:grid;place-items:center}
-.det span{font:700 11px Inter;color:var(--mut);letter-spacing:.04em}
-.det b{font:800 15px "Plus Jakarta Sans"}
+.det{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:16px;overflow:hidden}
+.det div{padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;border-left:1px solid var(--line)}
+.det div:first-child{border-left:0}
+.det span{font:600 12px Inter;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.det b{font:800 16px "Plus Jakarta Sans";white-space:nowrap}
+.host{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 16px;text-align:left}
+.host img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--em);flex:none}
+.host p{margin:0;font-size:15px;line-height:1.4}
+.host span{font-size:13px;color:var(--mut);font-weight:500}
+.urg{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;font:600 15px Inter;margin:0 0 14px}
+.urg .tag{background:#fff1e6;color:#b4530a;border:1px solid #f6d3b5;border-radius:6px;padding:4px 8px;font:800 12px Inter;letter-spacing:.05em}
+.urg b{font:800 18px "Plus Jakarta Sans";color:#c2410c;font-variant-numeric:tabular-nums;min-width:86px;text-align:left}
+.urg.sm{justify-content:flex-start;font-size:13px;margin-bottom:12px}.urg.sm b{font-size:15px}
+.topbar .t span b{color:#ffb27a;font-variant-numeric:tabular-nums}
+.mcta .p i{font-style:normal;font-weight:700;color:#c2410c;font-variant-numeric:tabular-nums}
+.cover{list-style:none;counter-reset:c;padding:0;margin:28px auto 0;max-width:760px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.cover li{counter-increment:c;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;padding:16px 20px;border-top:1px solid var(--line)}
+.cover li:first-child{border-top:0}
+.cover li::before{content:counter(c,decimal-leading-zero);grid-row:span 2;font:800 20px "Plus Jakarta Sans";color:var(--em);line-height:1.2}
+.cover b{font:800 17px "Plus Jakarta Sans"}
+.cover span{color:var(--mut);font-size:15px}
 .btn.big{width:100%;max-width:520px;font-size:19px;min-height:60px}
 .after{font-size:13px;color:var(--mut);margin:10px auto 0;max-width:460px}
-@media(max-width:700px){.det{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.det{grid-template-columns:repeat(2,minmax(0,1fr))}.det div:nth-child(3){border-left:0}.det div:nth-child(n+3){border-top:1px solid var(--line)}.host{justify-content:flex-start}}
 /* how */
 .how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
 .hstep{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px}
@@ -178,8 +195,8 @@ body.mopen{overflow:hidden}
 .mentor .ph{border-radius:22px;overflow:hidden;aspect-ratio:1/1;background:var(--soft)}
 .mentor .ph img{width:100%;height:100%;object-fit:cover}
 .mentor h2 span{display:block;font:700 14px Inter;color:var(--em);margin-bottom:6px}
-.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
-.pts div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.pts div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;text-align:center}
 .pts b{display:block;font:800 18px "Plus Jakarta Sans";color:var(--em)}
 @media(max-width:860px){.mentor{grid-template-columns:minmax(0,1fr)}.mentor .ph{max-width:340px;margin:0 auto;width:100%}}
 /* after */
@@ -235,7 +252,7 @@ footer .warn{color:#f6c9a3;font-weight:600}
 </head>
 <body>
 <div class="topbar"><div class="w">
- <div class="t"><i class="live"></i>FREE Live Shopify Workshop · 7:00 PM IST<span>2 hours · Hindi · Live on Zoom</span></div>
+ <div class="t"><i class="live"></i>FREE for a limited time<span>Registration closes in <b class="cd">--:--:--</b></span></div>
  <a class="btn" href="#register">Reserve FREE Seat</a>
 </div></div>
 
@@ -243,33 +260,24 @@ footer .warn{color:#f6c9a3;font-weight:600}
  <h1>Start Your Own <em>Shopify Dropshipping Business</em> Without Buying Inventory, <u>Without Quitting Your Job</u></h1>
  <p class="sub">(No prior knowledge or technical experience required)</p>
  <div class="vfac"><iframe src="https://fast.wistia.net/embed/iframe/0p2ww38m1g?autoPlay=true&amp;muted=true&amp;playsinline=true" title="Watch this first" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
- <div class="proofchips"><span><b>₹1L+</b> Shopify sales</span><span><b>No</b> inventory needed</span><span><b>₹211</b> product, <b>₹600–700</b> margin</span></div>
+ <div class="host"><img src="https://media.flexifunnels.com/18643/images/mentor-b95d7b6b.jpg" width="48" height="48" alt=""><p>Hosted by <b>Reyansh Kumar</b><br><span>₹15 Cr+ Shopify sales · ₹50 Cr+ spent on Meta ads · 6 years running ads</span></p></div>
  <div class="det">
-  <div><i>📅</i><span>DATE</span><b id="d-date">This Week</b></div>
-  <div><i>⏰</i><span>TIME</span><b>7:00 PM IST</b></div>
-  <div><i>🗣</i><span>LANGUAGE</span><b>Hindi</b></div>
-  <div><i>🎥</i><span>LIVE ON</span><b>Zoom · 2 hrs</b></div>
+  <div><span>Date</span><b id="d-date">This Week</b></div>
+  <div><span>Time</span><b>7:00 PM IST</b></div>
+  <div><span>Language</span><b>Hindi</b></div>
+  <div><span>Live on Zoom</span><b>2 Hours</b></div>
  </div>
+ <div class="urg"><span class="tag">FREE FOR A LIMITED TIME</span> Registration for this batch closes in <b class="cd">--:--:--</b></div>
  <a class="btn big" href="#register">Register Now For FREE <small>→</small></a>
  <p class="after">After submitting you'll get a button to join our WhatsApp community. The Zoom link is shared there.</p>
 </div></header>
 
-<section class="sec-dark" id="how"><div class="w">
- <div class="center rv"><span class="eyebrow">How the model works</span>
- <h2 class="h2">From a ₹211 Product to Your First Order</h2></div>
- <div class="how">
-  <div class="hstep rv"><span>1</span><b>Pick a product</b><p>Bottle Juicer at ₹211 from a wholesale supplier</p></div>
-  <div class="hstep rv"><span>2</span><b>List it with AI</b><p>Store live in about 10 minutes</p></div>
-  <div class="hstep rv"><span>3</span><b>Supplier ships it</b><p>You don't buy or store stock upfront</p></div>
-  <div class="hstep rv"><span>4</span><b>Keep the margin</b><p>₹600–₹700 per order on this product</p></div>
- </div>
- <div class="center" style="margin-top:26px"><a class="btn" href="#register">Learn This Live, FREE</a></div>
-</div></section>
+
 
 <section id="proof"><div class="w">
- <div class="center rv"><span class="eyebrow">Real work, real stores</span>
+ <div class="center rv">
  <h2 class="h2">Built With Hard Work, Not Shortcuts</h2>
- <p class="lead">Screenshots from our own Shopify dashboards. These numbers came from consistent effort, testing and time. They show what is possible, not what you will earn.</p></div>
+ <p class="lead">Screenshots from Reyansh's own Shopify dashboards. These numbers came from consistent effort, testing and time. They show what is possible, not what you will earn.</p></div>
  <div class="stack">
   <figure class="scard" style="--i:0"><img loading="lazy" decoding="async" width="1152" height="502" src="https://media.flexifunnels.com/18643/images/proof-1-35573383.jpg" alt="Shopify dashboard screenshot 1"></figure>
   <figure class="scard" style="--i:1"><img loading="lazy" decoding="async" width="1152" height="502" src="https://media.flexifunnels.com/18643/images/proof-5-f6937eab.jpg" alt="Shopify dashboard screenshot 2"></figure>
@@ -293,40 +301,27 @@ footer .warn{color:#f6c9a3;font-weight:600}
  <p class="disc center">Individual results vary. These are our own store figures and our students' own words, not a promise of earnings.</p>
 </div></section>
 <section class="sec-soft" id="roadmap"><div class="w">
- <div class="center rv"><span class="eyebrow">Your 2-hour roadmap</span>
- <h2 class="h2">What We Cover, Live</h2>
- <p class="lead">One clear path from "no idea" to "I know my next step", in the order you will actually do it.</p></div>
- <div class="road">
-  <div class="mis rv"><div class="dot">01</div><div class="card"><span class="tm">0–15 min</span><h3>How Shopify dropshipping works</h3><p>The business model, the real costs, and why most beginners fail in month one.</p></div></div>
-  <div class="mis rv"><div class="dot">02</div><div class="card"><span class="tm">15–35 min</span><h3>Picking a product that already sells</h3><p>How to spot demand before you spend, using a real product like the ₹211 Bottle Juicer.</p></div></div>
-  <div class="mis rv"><div class="dot">03</div><div class="card"><span class="tm">35–50 min</span><h3>Finding reliable suppliers</h3><p>How to choose suppliers who ship for you, check quality and keep room for a healthy margin.</p></div></div>
-  <div class="mis rv"><div class="dot">04</div><div class="card"><span class="tm">50–70 min</span><h3>Your store live in about 10 minutes</h3><p>Shopify setup and AI-assisted product listings, shown live on screen.</p></div></div>
-  <div class="mis rv"><div class="dot">05</div><div class="card"><span class="tm">70–95 min</span><h3>Getting your first orders</h3><p>Ad basics with AI creatives, and testing on a small daily budget.</p></div></div>
-  <div class="mis rv"><div class="dot">06</div><div class="card"><span class="tm">95–110 min</span><h3>Fewer returns, then scale</h3><p>How to reduce RTO and returns, and how to scale what works.</p></div></div>
-  <div class="mis rv"><div class="dot">07</div><div class="card"><span class="tm">Last part</span><h3>Live Q&amp;A</h3><p>Ask your questions directly and leave with a clear next step.</p></div></div>
- </div>
- <div class="center" style="margin-top:30px"><a class="btn" href="#register">Save My FREE Seat</a></div>
+ <div class="center rv">
+ <h2 class="h2">What We Cover in the Live Workshop</h2>
+ <p class="lead">Made for beginners. We touch every step once, simply, so you see the full picture before you start.</p></div>
+ <ol class="cover">
+  <li class="rv"><b>How dropshipping works in India</b><span>The model, the real costs, and how the money flows.</span></li>
+  <li class="rv"><b>How to find products that sell</b><span>Simple research methods to spot demand before you spend.</span></li>
+  <li class="rv"><b>Your website in 10 minutes with AI</b><span>We build a Shopify store live, step by step.</span></li>
+  <li class="rv"><b>AI tools you can use today</b><span>For product listings, ad creatives and daily work.</span></li>
+  <li class="rv"><b>How Meta ads are structured</b><span>Campaigns, ad sets and ads, explained in plain Hindi.</span></li>
+  <li class="rv"><b>Getting your first order</b><span>What to do once your store is live.</span></li>
+  <li class="rv"><b>Live Q&amp;A</b><span>Ask your questions directly.</span></li>
+ </ol>
+ <div class="center" style="margin-top:28px"><a class="btn" href="#register">Reserve My FREE Seat</a></div>
 </div></section>
 
-<section id="myths"><div class="w">
- <div class="center rv"><span class="eyebrow">Myths vs facts</span>
- <h2 class="h2">What's Stopping You Probably Isn't True</h2>
- <p class="lead">Tap a card to see the fact.</p></div>
- <div class="myths">
-  <button class="card myth rv" type="button" aria-expanded="false"><div class="q"><span class="x">✕</span><div><b>"I need lakhs to start."</b><small>Myth</small></div><span class="hint">See fact ↓</span></div><div class="a"><div><b>FACT</b><p style="margin:4px 0 0">You can start with about ₹5,000–₹10,000. One of our products costs ₹211 from the supplier.</p></div></div></button>
-  <button class="card myth rv" type="button" aria-expanded="false"><div class="q"><span class="x">✕</span><div><b>"I'll have to quit my job."</b><small>Myth</small></div><span class="hint">See fact ↓</span></div><div class="a"><div><b>FACT</b><p style="margin:4px 0 0">The business can be managed in 2–3 hours a day, alongside your job or business.</p></div></div></button>
-  <button class="card myth rv" type="button" aria-expanded="false"><div class="q"><span class="x">✕</span><div><b>"Building a website is technical."</b><small>Myth</small></div><span class="hint">See fact ↓</span></div><div class="a"><div><b>FACT</b><p style="margin:4px 0 0">A Shopify store can go live in about 10 minutes, and AI helps write your product listings.</p></div></div></button>
-  <button class="card myth rv" type="button" aria-expanded="false"><div class="q"><span class="x">✕</span><div><b>"I have to buy and store stock."</b><small>Myth</small></div><span class="hint">See fact ↓</span></div><div class="a"><div><b>FACT</b><p style="margin:4px 0 0">With dropshipping you don't buy inventory upfront. The supplier ships the product to your customer.</p></div></div></button>
-  <button class="card myth rv" type="button" aria-expanded="false"><div class="q"><span class="x">✕</span><div><b>"I need an office and staff."</b><small>Myth</small></div><span class="hint">See fact ↓</span></div><div class="a"><div><b>FACT</b><p style="margin:4px 0 0">No office, no staff, no big investment. You can run it from your phone and laptop.</p></div></div></button>
-  <button class="card myth rv" type="button" aria-expanded="false"><div class="q"><span class="x">✕</span><div><b>"This is a get-rich-quick thing."</b><small>Myth</small></div><span class="hint">See fact ↓</span></div><div class="a"><div><b>FACT</b><p style="margin:4px 0 0">It's a real business that needs effort, testing and patience. We don't promise any income.</p></div></div></button>
- </div>
-</div></section>
+
 
 
 
 <section id="who"><div class="w">
- <div class="center rv"><span class="eyebrow">Is this for you?</span>
- <h2 class="h2">Built for People Ready to Start</h2>
+ <div class="center rv"> <h2 class="h2">Built for People Ready to Start</h2>
  <p class="lead">We keep this workshop focused, so please read this before you register.</p></div>
  <div class="who">
   <div class="card yes rv"><h3>✅ This is for you if you are…</h3><ul>
@@ -363,14 +358,12 @@ footer .warn{color:#f6c9a3;font-weight:600}
 <section id="mentor"><div class="w mentor">
  <div class="ph rv"><img loading="lazy" decoding="async" width="800" height="800" src="https://media.flexifunnels.com/18643/images/mentor-b95d7b6b.jpg" alt="Reyansh Kumar, workshop mentor"></div>
  <div class="rv">
-  <span class="eyebrow">Meet your mentor</span>
-  <h2 class="h2"><span>Your host for the live workshop</span>Reyansh Kumar</h2>
-  <p class="lead">Reyansh runs Shopify dropshipping stores on the same model you'll see live. In this workshop he shows you his real dashboards, real products and real process, so you learn from what's actually working, not theory.</p>
+  <h2 class="h2"><span>Meet your mentor</span>Reyansh Kumar</h2>
+  <p class="lead">Reyansh has been running Meta ads for the past 6 years and has built Shopify stores doing ₹15 Cr+ in sales. In this workshop he breaks down the basics in simple Hindi, the way he wishes someone had explained it to him when he started.</p>
   <div class="pts">
-   <div><b>₹1,00,000+</b>Shopify sales on his store</div>
-   <div><b>~10 min</b>to set up a store</div>
-   <div><b>₹211 → ₹600–700</b>product cost to margin per order</div>
-   <div><b>2–3 hrs/day</b>to manage the business</div>
+   <div><b>₹15 Cr+</b>Shopify sales</div>
+   <div><b>₹50 Cr+</b>spent on Meta ads</div>
+   <div><b>6 years</b>running Meta ads</div>
   </div>
   <a class="btn" href="#register">Learn Live With Reyansh</a>
  </div>
@@ -380,7 +373,7 @@ footer .warn{color:#f6c9a3;font-weight:600}
 
 
 <section class="sec-soft" id="faq"><div class="w">
- <div class="center rv"><span class="eyebrow">FAQ</span><h2 class="h2">Questions, Answered Honestly</h2></div>
+ <div class="center rv"><h2 class="h2">Questions, Answered Honestly</h2></div>
  <div class="faq">
   <details><summary>Is this workshop really free?</summary><div class="ans">Yes, 100% free. No payment details are asked. At the end, we share an optional paid mentorship for people who want step-by-step guidance. Joining it is entirely your choice.</div></details>
   <details><summary>Is it live? In which language?</summary><div class="ans">Yes. It's a 2-hour live session on Zoom, in simple Hindi, at 7:00 PM IST, with live Q&amp;A.</div></details>
@@ -418,12 +411,13 @@ footer .warn{color:#f6c9a3;font-weight:600}
  <button class="mx" type="button" aria-label="Close">×</button>
  <h3 id="mt">Reserve Your FREE Seat</h3>
  <p class="m">This Week · 7:00 PM IST · Hindi · Live on Zoom</p>
+ <div class="urg sm"><span class="tag">FREE FOR A LIMITED TIME</span> Closes in <b class="cd">--:--:--</b></div>
  <div class="ff-orderform-theme">
  <!--FLEXI_LEAD_FORM: name, email, phone, city, occupation=Salaried job|Own business|Shop owner or trader|Freelancer|Student|Other, joined_course_before=No this is my first|Yes I have joined before, open_to_invest=Yes I am ready to invest 5-10K|Maybe I want to learn first|No-->
  </div>
  <p class="note">After submitting, tap the button to join our WhatsApp community. The Zoom link and reminders are shared there.</p>
 </div></div>
-<div class="mcta" id="mcta"><div class="p"><b>FREE</b><span>7 PM · Live</span></div><a class="btn" href="#register">Reserve My FREE Seat</a></div>
+<div class="mcta" id="mcta"><div class="p"><b>FREE</b><span>Ends in <i class="cd">--:--:--</i></span></div><a class="btn" href="#register">Reserve My FREE Seat</a></div>
 <script>
 (function(){
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -436,10 +430,14 @@ function count(el,to,dur,cb){if(RM){el.textContent=inr(to);cb&&cb();return}var s
 var cs=document.querySelectorAll('.ctr');
 if('IntersectionObserver' in window){var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target,+e.target.dataset.to,1400);co.unobserve(e.target)}})},{threshold:.4});cs.forEach(function(el){el.textContent='0';co.observe(el)})}
 /* video facades */
-/* pause other videos when one plays */
-document.querySelectorAll('video').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('video').forEach(function(o){if(o!==v)o.pause()})})});
+/* when one video is unmuted, mute the others */
+document.querySelectorAll('video').forEach(function(v){v.addEventListener('volumechange',function(){if(!v.muted)document.querySelectorAll('video').forEach(function(o){if(o!==v)o.muted=true})})});
 /* myths */
 document.querySelectorAll('.myth').forEach(function(m){m.addEventListener('click',function(){var o=m.classList.toggle('open');m.setAttribute('aria-expanded',o);m.querySelector('.hint').textContent=o?'Fact ✓':'See fact ↓'})});
+/* countdown to 11:59 PM IST today */
+var cds=document.querySelectorAll('.cd');
+function tick(){var n=Date.now(),ist=new Date(n+19800000),end=Date.UTC(ist.getUTCFullYear(),ist.getUTCMonth(),ist.getUTCDate(),23,59,59)-19800000,s=Math.max(0,Math.floor((end-n)/1000)),t=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(function(x){return(x<10?'0':'')+x}).join(':');cds.forEach(function(c){c.textContent=t})}
+tick();setInterval(tick,1000);
 /* stacked proof cards */
 var sc=[].slice.call(document.querySelectorAll('.scard'));
 if('IntersectionObserver' in window&&!RM){sc.forEach(function(c,i){if(i===0)return;new IntersectionObserver(function(es){es.forEach(function(e){sc[i-1].classList.toggle('under',e.isIntersecting&&e.boundingClientRect.top<innerHeight*0.6)})},{threshold:[0,.25,.5,.75,1]}).observe(c)})}
