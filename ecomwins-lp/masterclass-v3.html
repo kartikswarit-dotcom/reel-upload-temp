@@ -99,6 +99,21 @@ section{padding:72px 0}
 .ctatile{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:18px;background:var(--ink);color:#fff;text-decoration:none;text-align:center}.ctatile span{font-size:13px;color:#c3cbe0}.ctatile b{font:800 17px "Plus Jakarta Sans";color:#fff;background:var(--amb);border-radius:12px;padding:12px}
 .disc{font-size:12px;color:var(--mut);margin-top:12px}
 @media(max-width:760px){.shots{grid-template-columns:minmax(0,1fr)}.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stack{position:relative;max-width:980px;margin:30px auto 0;padding-bottom:20px}
+.scard{position:sticky;top:calc(80px + var(--i)*16px);margin:0 0 60px;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 -6px 30px rgba(15,31,61,.12);transform-origin:center top;transition:transform .4s ease,filter .4s ease}
+.scard:last-child{margin-bottom:0}
+.scard img{width:100%;aspect-ratio:1152/502;object-fit:cover}
+.scard.under{transform:scale(.95);filter:brightness(.92)}
+@media(max-width:760px){.scard{top:calc(70px + var(--i)*10px);margin-bottom:40px}}
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(10,21,48,.65);display:none;justify-content:center;align-items:flex-start;padding:24px 12px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.modal.open{display:flex}
+.mbox{background:#fff;border-radius:20px;width:100%;max-width:480px;padding:24px 20px;position:relative;margin:auto;border-top:6px solid var(--em);animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.mbox h3{font-size:24px;padding-right:30px}
+.mbox .m{color:var(--mut);font-size:14px;margin:4px 0 14px}
+.mx{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+body.mopen{overflow:hidden}
 /* roadmap */
 .road{position:relative;max-width:860px;margin:36px auto 0;display:grid;gap:14px}
 .road::before{content:"";position:absolute;left:23px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--em),var(--line))}
@@ -252,35 +267,30 @@ footer .warn{color:#f6c9a3;font-weight:600}
 </div></section>
 
 <section id="proof"><div class="w">
- <div class="center rv"><span class="eyebrow">Proof, not promises</span>
- <h2 class="h2">Real Numbers From Real Stores</h2>
- <p class="lead">Unedited screenshots from Shopify dashboards. No mock-ups, no rounded-up claims.</p></div>
- <div class="counters">
-  <div class="card cnt rv"><b>₹<span class="ctr" data-to="100000" data-fmt="in">1,00,000</span>+</b><span>Shopify sales on our store</span></div>
-  <div class="card cnt rv"><b>~10 min</b><span>To set up a Shopify store</span></div>
-  <div class="card cnt rv"><b>₹<span class="ctr" data-to="211">211</span></b><span>Supplier price of one product</span></div>
-  <div class="card cnt rv"><b>₹600–700</b><span>Margin per order on it</span></div>
- </div>
- <div class="shots">
-  <figure class="card shot wide rv" style="margin:0"><img loading="lazy" decoding="async" width="1200" height="600" src="https://media.flexifunnels.com/18643/images/1-overview-nov25-may26-ff696a19.jpg" alt="Shopify dashboard overview, Nov 2025 to May 2026"><figcaption class="cap">Overview · Nov 2025 – May 2026 <span>Shopify dashboard</span></figcaption></figure>
-  <figure class="card shot rv" style="margin:0"><img loading="lazy" decoding="async" width="800" height="400" src="https://media.flexifunnels.com/18643/images/5-january-2026-0cbfc2c8.jpg" alt="Shopify sales January 2026"><figcaption class="cap">January 2026 <span>₹32.92 L</span></figcaption></figure>
-  <figure class="card shot rv" style="margin:0"><img loading="lazy" decoding="async" width="800" height="400" src="https://media.flexifunnels.com/18643/images/2-march-2026-8c521c8a.jpg" alt="Shopify sales March 2026"><figcaption class="cap">March 2026 <span>₹30.75 L</span></figcaption></figure>
-  <figure class="card shot rv" style="margin:0"><img loading="lazy" decoding="async" width="800" height="400" src="https://media.flexifunnels.com/18643/images/3-april-2026-6870264e.jpg" alt="Shopify sales April 2026"><figcaption class="cap">April 2026 <span>₹15.39 Cr</span></figcaption></figure>
-  <figure class="card shot rv" style="margin:0"><img loading="lazy" decoding="async" width="800" height="400" src="https://media.flexifunnels.com/18643/images/4-may-2026-ff962238.jpg" alt="Shopify sales May 2026"><figcaption class="cap">May 2026 <span>₹29.05 L</span></figcaption></figure>
+ <div class="center rv"><span class="eyebrow">Real work, real stores</span>
+ <h2 class="h2">Built With Hard Work, Not Shortcuts</h2>
+ <p class="lead">Screenshots from our own Shopify dashboards. These numbers came from consistent effort, testing and time. They show what is possible, not what you will earn.</p></div>
+ <div class="stack">
+  <figure class="scard" style="--i:0"><img loading="lazy" decoding="async" width="1152" height="502" src="https://media.flexifunnels.com/18643/images/proof-1-35573383.jpg" alt="Shopify dashboard screenshot 1"></figure>
+  <figure class="scard" style="--i:1"><img loading="lazy" decoding="async" width="1152" height="502" src="https://media.flexifunnels.com/18643/images/proof-5-f6937eab.jpg" alt="Shopify dashboard screenshot 2"></figure>
+  <figure class="scard" style="--i:2"><img loading="lazy" decoding="async" width="1152" height="502" src="https://media.flexifunnels.com/18643/images/proof-2-1bd5d277.jpg" alt="Shopify dashboard screenshot 3"></figure>
+  <figure class="scard" style="--i:3"><img loading="lazy" decoding="async" width="1152" height="502" src="https://media.flexifunnels.com/18643/images/proof-3-a059767e.jpg" alt="Shopify dashboard screenshot 4"></figure>
+  <figure class="scard" style="--i:4"><img loading="lazy" decoding="async" width="1152" height="502" src="https://media.flexifunnels.com/18643/images/proof-4-abf70368.jpg" alt="Shopify dashboard screenshot 5"></figure>
  </div>
  <h3 class="center rv" style="font-size:24px;margin:48px 0 4px">What Our Students Say</h3>
- <p class="center lead rv" style="margin:0 auto">Video reviews, unedited. Tap to play.</p>
+ <p class="center lead rv" style="margin:0 auto">In their own words.</p>
  <div class="vids">
-  <div class="vid"><video controls playsinline preload="none" poster="https://cdn.jsdelivr.net/gh/kartikswarit-dotcom/reel-upload-temp@5f3a9b26dc7e4f1959ce75b72084988c974a101f/ecomwins-lp/review-1.jpg" src="https://cdn.jsdelivr.net/gh/kartikswarit-dotcom/reel-upload-temp@5f3a9b26dc7e4f1959ce75b72084988c974a101f/ecomwins-lp/review-1.mp4"></video></div>
-  <div class="vid"><video controls playsinline preload="none" poster="https://cdn.jsdelivr.net/gh/kartikswarit-dotcom/reel-upload-temp@5f3a9b26dc7e4f1959ce75b72084988c974a101f/ecomwins-lp/review-2.jpg" src="https://cdn.jsdelivr.net/gh/kartikswarit-dotcom/reel-upload-temp@5f3a9b26dc7e4f1959ce75b72084988c974a101f/ecomwins-lp/review-2.mp4"></video></div>
-  <div class="vid"><video controls playsinline preload="none" poster="https://cdn.jsdelivr.net/gh/kartikswarit-dotcom/reel-upload-temp@5f3a9b26dc7e4f1959ce75b72084988c974a101f/ecomwins-lp/review-3.jpg" src="https://cdn.jsdelivr.net/gh/kartikswarit-dotcom/reel-upload-temp@5f3a9b26dc7e4f1959ce75b72084988c974a101f/ecomwins-lp/review-3.mp4"></video></div>
-  <div class="vid"><video controls playsinline preload="none" poster="https://cdn.jsdelivr.net/gh/kartikswarit-dotcom/reel-upload-temp@5f3a9b26dc7e4f1959ce75b72084988c974a101f/ecomwins-lp/review-4.jpg" src="https://cdn.jsdelivr.net/gh/kartikswarit-dotcom/reel-upload-temp@5f3a9b26dc7e4f1959ce75b72084988c974a101f/ecomwins-lp/review-4.mp4"></video></div>
+  <div class="vid"><video controls muted loop playsinline preload="none" poster="https://cdn.jsdelivr.net/gh/kartikswarit-dotcom/reel-upload-temp@5f3a9b26dc7e4f1959ce75b72084988c974a101f/ecomwins-lp/review-1.jpg" src="https://cdn.jsdelivr.net/gh/kartikswarit-dotcom/reel-upload-temp@5f3a9b26dc7e4f1959ce75b72084988c974a101f/ecomwins-lp/review-1.mp4"></video></div>
+  <div class="vid"><video controls muted loop playsinline preload="none" poster="https://cdn.jsdelivr.net/gh/kartikswarit-dotcom/reel-upload-temp@5f3a9b26dc7e4f1959ce75b72084988c974a101f/ecomwins-lp/review-2.jpg" src="https://cdn.jsdelivr.net/gh/kartikswarit-dotcom/reel-upload-temp@5f3a9b26dc7e4f1959ce75b72084988c974a101f/ecomwins-lp/review-2.mp4"></video></div>
+  <div class="vid"><video controls muted loop playsinline preload="none" poster="https://cdn.jsdelivr.net/gh/kartikswarit-dotcom/reel-upload-temp@5f3a9b26dc7e4f1959ce75b72084988c974a101f/ecomwins-lp/review-3.jpg" src="https://cdn.jsdelivr.net/gh/kartikswarit-dotcom/reel-upload-temp@5f3a9b26dc7e4f1959ce75b72084988c974a101f/ecomwins-lp/review-3.mp4"></video></div>
+  <div class="vid"><video controls muted loop playsinline preload="none" poster="https://cdn.jsdelivr.net/gh/kartikswarit-dotcom/reel-upload-temp@5f3a9b26dc7e4f1959ce75b72084988c974a101f/ecomwins-lp/review-4.jpg" src="https://cdn.jsdelivr.net/gh/kartikswarit-dotcom/reel-upload-temp@5f3a9b26dc7e4f1959ce75b72084988c974a101f/ecomwins-lp/review-4.mp4"></video></div>
   <div class="vid" data-wistia="7ffj2w9p99"></div>
   <div class="vid" data-wistia="7pv82zuxmb"></div>
   <div class="vid" data-wistia="szg4e24cym"></div>
   <a class="vid ctatile" href="#register"><span>Your story could be next</span><b>Join the FREE live workshop →</b></a>
  </div>
- <p class="disc">Individual results vary. These are our own store figures and our students' own words, not a promise of earnings.</p>
+ <div class="center" style="margin-top:22px"><a class="btn" href="#register">Reserve My FREE Seat</a></div>
+ <p class="disc center">Individual results vary. These are our own store figures and our students' own words, not a promise of earnings.</p>
 </div></section>
 <section class="sec-soft" id="roadmap"><div class="w">
  <div class="center rv"><span class="eyebrow">Your 2-hour roadmap</span>
@@ -312,21 +322,7 @@ footer .warn{color:#f6c9a3;font-weight:600}
  </div>
 </div></section>
 
-<section class="sec-soft" id="compare"><div class="w">
- <div class="center rv"><span class="eyebrow">Why a live workshop</span>
- <h2 class="h2">YouTube Videos vs This Live Workshop</h2></div>
- <div class="card cmp rv"><table>
-  <thead><tr><th scope="col"> </th><th scope="col">Random YouTube videos</th><th scope="col">ecomwins Live Workshop</th></tr></thead>
-  <tbody>
-   <tr><td>Made for India</td><td><span class="n">✕</span>Mostly US/global</td><td><span class="y">✓</span>Indian buyers, payments, shipping</td></tr>
-   <tr><td>Clear order</td><td><span class="n">✕</span>Bits and pieces</td><td><span class="y">✓</span>One step-by-step roadmap</td></tr>
-   <tr><td>Real numbers</td><td><span class="n">✕</span>Rarely shown</td><td><span class="y">✓</span>Our real Shopify dashboards</td></tr>
-   <tr><td>Your doubts</td><td><span class="n">✕</span>Comment and wait</td><td><span class="y">✓</span>Ask live, get answers</td></tr>
-   <tr><td>Language</td><td><span class="n">✕</span>Mixed</td><td><span class="y">✓</span>Simple Hindi</td></tr>
-   <tr><td>Cost</td><td>Free</td><td><span class="y">✓</span>Free (₹0)</td></tr>
-  </tbody>
- </table></div>
-</div></section>
+
 
 <section id="who"><div class="w">
  <div class="center rv"><span class="eyebrow">Is this for you?</span>
@@ -348,18 +344,11 @@ footer .warn{color:#f6c9a3;font-weight:600}
    <li>You aren't willing to test, learn and put in effort</li>
   </ul></div>
  </div>
+ <div class="center" style="margin-top:26px"><a class="btn" href="#register">Yes, This Is For Me. Reserve My Seat</a></div>
 </div></section>
 
 <section class="sec-soft" id="get"><div class="w">
- <div class="center rv"><span class="eyebrow">What you get</span>
- <h2 class="h2">Everything Included in the FREE Workshop</h2></div>
- <div class="gets">
-  <div class="card get rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg></div><h3>2-hour live session</h3><p>The full Shopify dropshipping model, live on Zoom in Hindi.</p></div>
-  <div class="card get rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3>Real store walkthrough</h3><p>Our actual dashboards, products and numbers, on screen.</p></div>
-  <div class="card get rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></div><h3>AI listing demo</h3><p>See how AI writes product titles and descriptions in seconds.</p></div>
-  <div class="card get rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 01-11.6 7.1L4 21l1.9-5.4A8 8 0 1121 12z"/></svg></div><h3>Live Q&amp;A</h3><p>Ask your own questions and get a clear next step.</p></div>
- </div>
- <h3 class="center rv" id="bonuses" style="font-size:clamp(22px,3.4vw,30px);margin:46px 0 6px">Register Now &amp; Unlock These FREE Bonuses</h3>
+ <h3 class="center rv h2" id="bonuses" style="margin:0 0 6px">Register Now &amp; Unlock These FREE Bonuses</h3>
  <p class="center lead rv" style="margin:0 auto">Sent to your registered email.</p>
  <div class="bons">
   <div class="card bon rv"><img loading="lazy" decoding="async" width="72" height="72" src="https://img.flexifunnels.com/images/18643/bonuspng_g0mde_1080.png" alt=""><div><small>BONUS 1</small><b>₹0 to ₹10 Lakh/Mo: My Exact Blueprint</b><span>Value: Priceless</span></div></div>
@@ -387,44 +376,9 @@ footer .warn{color:#f6c9a3;font-weight:600}
  </div>
 </div></section>
 
-<section class="sec-soft" id="after"><div class="w">
- <div class="center rv"><span class="eyebrow">What happens after you register</span>
- <h2 class="h2">Simple, Clear Next Steps</h2>
- <p class="lead">No payment, no hidden steps. Here's exactly what happens.</p></div>
- <div class="flow">
-  <div class="card rv"><h3>Fill the short form</h3><p>Takes under a minute. Your seat is reserved instantly.</p></div>
-  <div class="card rv"><h3>Join our WhatsApp group</h3><p>You'll see a button on the next page. Tap it to join.</p></div>
-  <div class="card rv"><h3>Get your Zoom link</h3><p>Link and reminders are shared on WhatsApp and email.</p></div>
-  <div class="card rv"><h3>Join live at 7:00 PM</h3><p>Keep a pen and notebook ready. Recording is not shared.</p></div>
- </div>
- <div class="support rv"><span>Need help? <b>helpecomwins@gmail.com</b></span><span>Call / WhatsApp: <b>+91 97985 40344</b></span></div>
-</div></section>
 
-<section id="register"><div class="w">
- <div class="center rv"><span class="eyebrow">Reserve your seat</span>
- <h2 class="h2">Your FREE Seat Is One Form Away</h2></div>
- <div class="order">
-  <div class="card sum">
-   <h3>Order summary</h3>
-   <div class="line"><span>Live Shopify Dropshipping Workshop (2 hrs)</span><b>₹0</b></div>
-   <div class="line"><span>Date</span><b>This Week</b></div>
-   <div class="line"><span>Time</span><b>7:00 PM IST</b></div>
-   <div class="line"><span>Language · Platform</span><b>Hindi · Zoom</b></div>
-   <div class="line"><span>Live Q&amp;A</span><b>Included</b></div>
-   <div class="line"><span>5 bonuses (sent by email)</span><b>Included</b></div>
-   <div class="line tot"><span>Total today</span><b>FREE</b></div>
-   <div class="secure"><span>🔒 No payment details asked</span><span>✓ Joining link on WhatsApp</span><span>✓ Live Q&amp;A included</span></div>
-  </div>
-  <div class="card regcard">
-   <h3>Register for FREE</h3>
-   <p class="m">Live with Reyansh Kumar · 7:00 PM IST · Hindi</p>
-   <div class="ff-orderform-theme">
-   <!--FLEXI_LEAD_FORM: name, email, phone, city, occupation=Salaried job|Own business|Shop owner or trader|Freelancer|Student|Other, joined_course_before=No this is my first|Yes I have joined before, open_to_invest=Yes I am ready to invest 5-10K|Maybe I want to learn first|No-->
-   </div>
-   <p class="note">After you submit, join the WhatsApp group on the next page to get your Zoom link.</p>
-  </div>
- </div>
-</div></section>
+
+
 <section class="sec-soft" id="faq"><div class="w">
  <div class="center rv"><span class="eyebrow">FAQ</span><h2 class="h2">Questions, Answered Honestly</h2></div>
  <div class="faq">
@@ -439,20 +393,10 @@ footer .warn{color:#f6c9a3;font-weight:600}
   <details><summary>Do you guarantee I'll make money?</summary><div class="ans">No. This is a real business that needs effort, testing and investment. Our numbers show what is possible, not what is typical or guaranteed.</div></details>
   <details><summary>Who do I contact if I need help?</summary><div class="ans">Email helpecomwins@gmail.com or call / WhatsApp +91 97985 40344.</div></details>
  </div>
+ <div class="center" style="margin-top:26px"><a class="btn big" href="#register">Reserve My FREE Seat Now</a></div>
 </div></section>
 
-<section class="sec-dark final" id="final"><div class="w">
- <span class="eyebrow">Haven't registered yet?</span>
- <h2>Your FREE seat is still open.</h2>
- <p>2 hours, live, in Hindi. See a real Shopify dropshipping business from the inside, and decide for yourself if it's right for you.</p>
- <div class="card" style="max-width:520px;margin:0 auto;padding:22px;color:var(--ink);text-align:left">
-  <h3 style="font-size:20px;margin-bottom:4px">Reserve your FREE seat</h3>
-  <p class="note" style="text-align:left;margin:0 0 12px">This Week · 7:00 PM IST · Hindi · Zoom</p>
-  <div class="ff-orderform-theme">
-  <!--FLEXI_LEAD_FORM: name, email, phone, city, occupation=Salaried job|Own business|Shop owner or trader|Freelancer|Student|Other, joined_course_before=No this is my first|Yes I have joined before, open_to_invest=Yes I am ready to invest 5-10K|Maybe I want to learn first|No-->
-  </div>
- </div>
-</div></section>
+
 
 <footer><div class="w">
  <div class="links">
@@ -469,6 +413,16 @@ footer .warn{color:#f6c9a3;font-weight:600}
  <p>Earnings and results disclaimer: we make every effort to represent our programs accurately. Any income or revenue figures mentioned are not typical and are not a promise or guarantee of earnings. Your results depend on your own effort, skills, investment and market conditions. This workshop is for educational purposes only and is not financial, legal or tax advice.</p>
 </div></footer>
 
+
+<div class="modal" id="register" role="dialog" aria-modal="true" aria-labelledby="mt" aria-hidden="true"><div class="mbox">
+ <button class="mx" type="button" aria-label="Close">×</button>
+ <h3 id="mt">Reserve Your FREE Seat</h3>
+ <p class="m">This Week · 7:00 PM IST · Hindi · Live on Zoom</p>
+ <div class="ff-orderform-theme">
+ <!--FLEXI_LEAD_FORM: name, email, phone, city, occupation=Salaried job|Own business|Shop owner or trader|Freelancer|Student|Other, joined_course_before=No this is my first|Yes I have joined before, open_to_invest=Yes I am ready to invest 5-10K|Maybe I want to learn first|No-->
+ </div>
+ <p class="note">After submitting, tap the button to join our WhatsApp community. The Zoom link and reminders are shared there.</p>
+</div></div>
 <div class="mcta" id="mcta"><div class="p"><b>FREE</b><span>7 PM · Live</span></div><a class="btn" href="#register">Reserve My FREE Seat</a></div>
 <script>
 (function(){
@@ -482,16 +436,28 @@ function count(el,to,dur,cb){if(RM){el.textContent=inr(to);cb&&cb();return}var s
 var cs=document.querySelectorAll('.ctr');
 if('IntersectionObserver' in window){var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target,+e.target.dataset.to,1400);co.unobserve(e.target)}})},{threshold:.4});cs.forEach(function(el){el.textContent='0';co.observe(el)})}
 /* video facades */
-document.querySelectorAll('[data-wistia]').forEach(function(d){var id=d.dataset.wistia;var b=document.createElement('button');b.type='button';b.className='vfac';b.style.cssText='height:100%;aspect-ratio:auto;margin:0;border-radius:0';b.setAttribute('aria-label','Play student review');b.innerHTML='<span class="pl"><b></b></span><span class="cap">Student review</span>';b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://fast.wistia.net/embed/iframe/'+id+'?autoPlay=true';f.title='Student review';f.allow='autoplay; fullscreen';f.allowFullscreen=true;f.style.cssText='width:100%;height:100%;border:0';d.innerHTML='';d.appendChild(f)},{once:true});d.appendChild(b)});
 /* pause other videos when one plays */
 document.querySelectorAll('video').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('video').forEach(function(o){if(o!==v)o.pause()})})});
 /* myths */
 document.querySelectorAll('.myth').forEach(function(m){m.addEventListener('click',function(){var o=m.classList.toggle('open');m.setAttribute('aria-expanded',o);m.querySelector('.hint').textContent=o?'Fact ✓':'See fact ↓'})});
-/* sticky mobile cta: show after hero, hide near forms */
-var mc=document.getElementById('mcta'),hero=document.querySelector('.hero'),forms=[document.getElementById('register'),document.getElementById('final')],past=false,nearF=0;
-function upd(){mc.classList.toggle('show',past&&nearF===0)}
-if('IntersectionObserver' in window){new IntersectionObserver(function(es){past=!es[0].isIntersecting;upd()}).observe(hero);
- var fo=new IntersectionObserver(function(es){es.forEach(function(e){e.target._v=e.isIntersecting});nearF=forms.filter(function(f){return f&&f._v}).length;upd()},{threshold:.1});forms.forEach(function(f){f&&fo.observe(f)})}
+/* stacked proof cards */
+var sc=[].slice.call(document.querySelectorAll('.scard'));
+if('IntersectionObserver' in window&&!RM){sc.forEach(function(c,i){if(i===0)return;new IntersectionObserver(function(es){es.forEach(function(e){sc[i-1].classList.toggle('under',e.isIntersecting&&e.boundingClientRect.top<innerHeight*0.6)})},{threshold:[0,.25,.5,.75,1]}).observe(c)})}
+/* autoplay videos in view */
+if('IntersectionObserver' in window){var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.preload==='none')v.preload='metadata';var p=v.play();p&&p.catch(function(){})}else{v.pause()}})},{threshold:.5});document.querySelectorAll('.vids video').forEach(function(v){vo.observe(v)});
+ var wo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var d=e.target;if(d._ld)return;d._ld=1;var f=document.createElement('iframe');f.src='https://fast.wistia.net/embed/iframe/'+d.dataset.wistia+'?autoPlay=true&muted=true&playsinline=true&endVideoBehavior=loop';f.title='Student review';f.allow='autoplay; fullscreen';f.allowFullscreen=true;f.style.cssText='width:100%;height:100%;border:0';d.innerHTML='';d.appendChild(f);wo.unobserve(d)}})},{threshold:.4});document.querySelectorAll('[data-wistia]').forEach(function(d){wo.observe(d)})}
+/* popup form */
+var md=document.getElementById('register'),mbox=md.querySelector('.mbox');
+function openM(e){e&&e.preventDefault();md.classList.add('open');md.setAttribute('aria-hidden','false');document.body.classList.add('mopen');mc.classList.remove('show');setTimeout(function(){var i=md.querySelector('input');i&&i.focus({preventScroll:true})},60)}
+function closeM(){md.classList.remove('open');md.setAttribute('aria-hidden','true');document.body.classList.remove('mopen');upd()}
+document.querySelectorAll('a[href="#register"]').forEach(function(a){a.addEventListener('click',openM)});
+md.querySelector('.mx').addEventListener('click',closeM);
+md.addEventListener('click',function(e){if(e.target===md)closeM()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&md.classList.contains('open'))closeM()});
+/* sticky mobile cta: show after hero */
+var mc=document.getElementById('mcta'),hero=document.querySelector('.hero'),past=false;
+function upd(){mc.classList.toggle('show',past&&!md.classList.contains('open'))}
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){past=!es[0].isIntersecting;upd()}).observe(hero)}
 })();
 </script>
 </body>
