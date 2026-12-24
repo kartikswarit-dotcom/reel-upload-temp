@@ -27,7 +27,8 @@ a{color:inherit}a:focus-visible,button:focus-visible,.track:focus-visible{outlin
 @keyframes slide{to{background-position:100% 0}}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#d22;box-shadow:0 0 0 0 rgba(220,40,40,.5);animation:ping 1.6s infinite;flex:none}
 @keyframes ping{70%,100%{box-shadow:0 0 0 8px rgba(220,40,40,0)}}
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.js .rv.in{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.js .rv.in,.js .lc.rv{opacity:1;transform:none}
+.off *,.off:before,.off:after{animation-play-state:paused!important}
 /* button */
 .btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(434px,calc(100% - 14px));min-height:68px;margin:0 auto;padding:12px 24px;border-radius:99px;color:#111;text-decoration:none;text-align:center;font:700 21px Inter,sans-serif;background:linear-gradient(90deg,#ecbd3c,#f8dd8a 13%,#fff8e6 24%,#f6d777 36%,#efc040 50%,#f1c74e 80%,#f8e6a8);box-shadow:0 0 0 5px #050403,0 0 0 7px #ecc04a,0 0 34px 6px rgba(242,194,56,.42);overflow:hidden;transition:transform .2s,box-shadow .2s;isolation:isolate}
 .btn:hover{transform:translateY(-2px);box-shadow:0 0 0 5px #050403,0 0 0 7px #ffd95e,0 0 48px 10px rgba(242,194,56,.6)}
@@ -83,12 +84,12 @@ h1.typing em{background:none;color:var(--g)}
 #learn{position:relative;padding:92px 0 80px;overflow:hidden;background:radial-gradient(ellipse 55% 30% at 50% 10%,rgba(242,194,56,.09),transparent 70%)}
 .lh{text-align:center;font:700 44px/1.12 Inter,sans-serif;letter-spacing:-.04em;padding:0 24px;text-wrap:balance}.lh em{font-style:italic;padding-right:.12em}
 .car{position:relative;margin:44px 0 60px}
-.track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 max(24px,calc((100vw - 1164px)/2));scroll-padding:0 max(24px,calc((100vw - 1164px)/2))}.track::-webkit-scrollbar{display:none}
-.lc{flex:0 0 440px;scroll-snap-align:start;padding:62px 24px 24px;border-radius:14px;background:radial-gradient(ellipse 48% 34% at 50% 21%,rgba(242,194,56,.36),transparent),linear-gradient(180deg,#15100a,#080705 60%);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .3s,opacity .7s,transform .7s!important;display:flex;flex-direction:column}
+.track{display:flex;gap:24px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:0 max(24px,calc((100vw - 1164px)/2));scroll-padding:0 max(24px,calc((100vw - 1164px)/2))}.track::-webkit-scrollbar{display:none}
+.lc{flex:0 0 440px;padding:62px 24px 24px;border-radius:14px;background:radial-gradient(ellipse 48% 34% at 50% 21%,rgba(242,194,56,.36),transparent),linear-gradient(180deg,#15100a,#080705 60%);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column}
 .lc:hover{box-shadow:inset 0 0 0 1px rgba(242,194,56,.7)}
 .lc-h{text-align:center;min-height:328px}
 .lc-n span{display:block;font-weight:600;font-size:28px;letter-spacing:-.02em}
-.lc-n b{display:block;font:900 205px/.8 Archivo,Inter,sans-serif;font-stretch:125%;padding:8px 0 12px;background:linear-gradient(180deg,#fff3c4,#ffd95e 32%,#eebd3c 60%,#a37a2e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(242,194,56,.32))}
+.lc-n b{display:block;font:900 205px/.8 Archivo,Inter,sans-serif;font-stretch:125%;padding:8px 0 12px;background:linear-gradient(180deg,#fff3c4,#ffd95e 32%,#eebd3c 60%,#a37a2e);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lc h3{font:700 28px/1.2 Inter,sans-serif;letter-spacing:-.04em;margin-top:18px;text-wrap:balance}
 .dt{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font:400 17px Inter,sans-serif;color:#b5b1a7}.dt svg{font-size:20px;color:#fff}
 .lc ul{display:grid;gap:12px;margin-top:22px}
@@ -231,6 +232,8 @@ function size(){W=c.width=c.clientWidth;H=c.height=c.clientHeight;p=[];for(var i
 function draw(){x.clearRect(0,0,W,H);x.fillStyle='#e9c14f';p.forEach(function(q){q.y-=q.v;q.o+=.02;if(q.y<-6){q.y=H+6;q.x=Math.random()*W}x.globalAlpha=.15+.5*Math.abs(Math.sin(q.o));x.fillRect(q.x,q.y,q.s,q.s)});if(vis&&!still)requestAnimationFrame(draw)}
 size();draw();addEventListener('resize',function(){if(c.clientWidth!==W){size();if(!vis)draw()}});
 if(io)new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!vis){vis=v;draw()}vis=v}).observe(c);
+/* animations rest while their section is off screen, so scrolling stays smooth */
+if(io){var ao=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)})},{rootMargin:'150px 0px'});all('.hero,main>section').forEach(function(e){ao.observe(e)})}
 /* popups */
 var m=d.getElementById('register'),lb=d.getElementById('lb'),last;
 function show(el){last=d.activeElement;el.classList.add('on');el.setAttribute('aria-hidden','false');d.body.classList.add('noscroll')}
