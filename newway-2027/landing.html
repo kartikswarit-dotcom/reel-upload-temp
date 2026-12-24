@@ -37,6 +37,7 @@ a{color:inherit}a:focus-visible,button:focus-visible,.track:focus-visible{outlin
 .btn small,.btn u{display:none}
 /* gold text */
 h1 em,.lh em,.stats b,.card h3,.big,#mt em{background:var(--metal);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:slide 6s ease-in-out infinite alternate}
+.stats b,.big,.bi b,.dh i,.row b{font-variant-numeric:tabular-nums}.row b{display:inline-block;text-align:right}
 /* hero */
 .hero{position:relative;isolation:isolate;overflow:hidden;padding:0 60px 48px;background:radial-gradient(ellipse 45% 60% at 15% 40%,rgba(242,194,56,.09),transparent 70%),#050403}
 .ph{position:absolute;z-index:-1;top:0;right:0;bottom:0;width:min(60%,960px);-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.5) 17%,#000 40%);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.5) 17%,#000 40%)}
@@ -234,6 +235,9 @@ size();draw();addEventListener('resize',function(){if(c.clientWidth!==W){size();
 if(io)new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!vis){vis=v;draw()}vis=v}).observe(c);
 /* animations rest while their section is off screen, so scrolling stays smooth */
 if(io){var ao=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)})},{rootMargin:'150px 0px'});all('.hero,main>section').forEach(function(e){ao.observe(e)})}
+/* numbers count up when they come into view; the page itself holds the real values */
+if(io&&!still){var no=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;no.unobserve(e.target);var el=e.target,f=el._n,s=null;el.textContent=f.a+f.fmt(0)+f.z;(function tick(t){if(t){if(!s)s=t;var q=Math.min((t-s)/1700,1);el.textContent=q<1?f.a+f.fmt(f.v*(1-Math.pow(1-q,3)))+f.z:f.full;if(q===1)return}requestAnimationFrame(tick)})()})},{threshold:.5});
+all('.stats b,.big,.bi b,.dh i,.row:not(.th) b').forEach(function(el){var full=el.textContent,k=full.match(/^([^0-9]*)([0-9.,]+)(.*)$/);if(!k)return;var dp=(k[2].split('.')[1]||'').length;el._n={a:k[1],z:k[3],v:parseFloat(k[2].replace(/,/g,'')),full:full,fmt:function(n){return n.toLocaleString('en-IN',{minimumFractionDigits:dp,maximumFractionDigits:dp})}};if(!el.matches('.stats b'))el.style.minWidth=Math.ceil(el.getBoundingClientRect().width)+'px';no.observe(el)})}
 /* popups */
 var m=d.getElementById('register'),lb=d.getElementById('lb'),last;
 function show(el){last=d.activeElement;el.classList.add('on');el.setAttribute('aria-hidden','false');d.body.classList.add('noscroll')}
