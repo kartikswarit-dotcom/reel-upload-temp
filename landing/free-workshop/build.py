@@ -15,7 +15,7 @@ foot=f'''<footer><span class="logo">ecom<b>wins</b></span>
 <p>Email us: <a href="mailto:helpecomwins@gmail.com">helpecomwins@gmail.com</a></p>
 <p><a href="{P}privacy">Privacy Policy</a> &nbsp;|&nbsp; <a href="{P}terms">Terms &amp; Conditions</a></p>
 <p>Earnings disclaimer: any sales figures on this page or in the video are shown for illustration. They are sales, not profit, and not a promise of what you will earn. Selling online takes work, time, skill and money for ads, and many people who start do not make a profit. This workshop is educational and is not financial advice. We may offer a paid program during or after it, and you are free to say no.</p>
-<p>This site is not part of the Facebook website or Meta Platforms, Inc., and is not endorsed by Meta in any way.</p>
+<p>This site is not part of the Facebook website or Meta Platforms, Inc., and is not endorsed by Meta in any way. All logos and trademarks belong to their owners. We are not affiliated with or endorsed by them.</p>
 <p>© 2026 EcomWins, a division of Hubbazzar. All rights reserved.</p></footer>'''
 def ic(p): return f'<svg viewBox="0 0 24 24" aria-hidden="true">{p}</svg>'
 who=[('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 13h18"/>','You Have A 9-To-5 Job','You want to build something of your own in the evenings, without leaving the salary you depend on.'),
@@ -34,7 +34,7 @@ faq=[('Is the workshop really free?','Yes. You pay nothing to register or attend
 ('How do I get the joining link?','After you register, you will see a button to join our WhatsApp community. The Zoom link is shared there.'),
 ('Can I join from my phone?','Yes. A laptop makes it easier to follow the screen share, but a phone works.')]
 cta='<a class="btn" href="#register">Join The Free Workshop</a>'
-mq=''.join(f'<span>{x}</span>' for x in ['Product Research','Suppliers','Store With AI','AI Creatives','Meta Ads','First Order','COD &amp; Returns','Live Q&amp;A'])
+mq='<div class="ls">'+''.join(f'<img src="{IMG}logos/{k}.png" alt="{a}" height="34">' for k,a in [('shopify','Shopify'),('meta','Meta'),('facebook','Facebook'),('instagram','Instagram'),('whatsapp','WhatsApp'),('zoom','Zoom')])+'</div>'
 land=head("Free Live Workshop: AI + Dropshipping For 9-5 Professionals | EcomWins","A free live workshop in Hindi on starting an online store with AI: product research, store, Meta ads and your first order.",f'<meta property="og:title" content="Free Live Workshop: Start Your Online Store With AI"><meta property="og:image" content="{IMG}poster.jpg">')+f'''
 <body>{nav}
 <div class="hero" id="hero">
@@ -49,7 +49,7 @@ land=head("Free Live Workshop: AI + Dropshipping For 9-5 Professionals | EcomWin
 <!-- Countdown: set data-event to the real start time, e.g. 2027-01-03T19:00:00+05:30, and it appears by itself -->
 <div class="cd" id="cd" data-event="" hidden><div><b>00</b><small>DAYS</small></div><div><b>00</b><small>HRS</small></div><div><b>00</b><small>MIN</small></div><div><b>00</b><small>SEC</small></div></div>
 </div>
-<div class="mq"><p>WHAT WE COVER LIVE</p><div>{mq}<!-- -->{mq}{mq}{mq}</div></div>
+<div class="mq"><p>TOOLS AND PLATFORMS WE COVER</p><div class="mv">{mq}{mq}{mq}{mq}</div></div>
 <section class="alt"><span class="tag rv">Who this is for</span><h2 class="rv">This Workshop Is <em>For You If...</em></h2>
 <div class="list">{''.join(f'<div class="c rv">{ic(a)}<div><h3>{b}</h3><p>{c}</p></div></div>' for a,b,c in who)}</div>
 <div class="no rv"><h3>Please Don't Join If...</h3><ul><li>You want a list of "winning products" to copy</li><li>You want quick money without doing the work</li><li>You are not ready to act on what you learn</li></ul></div>
