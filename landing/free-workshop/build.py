@@ -38,7 +38,7 @@ mq='<div class="ls">'+''.join(f'<img src="{IMG}logos/{k}.png" alt="{a}" height="
 land=head("Free Live Workshop: AI + Dropshipping For 9-5 Professionals | EcomWins","A free live workshop in Hindi on starting an online store with AI: product research, store, Meta ads and your first order.",f'<meta property="og:title" content="Free Live Workshop: Start Your Online Store With AI"><meta property="og:image" content="{IMG}poster.jpg">')+f'''
 <body>{nav}
 <div class="hero" id="hero">
-<span class="note">100% free to join. The joining link comes on WhatsApp</span><br>
+<span class="note">Free live class this week. Register before it starts</span><br>
 <span class="tag">Free live workshop · This week</span>
 <p class="pre">Replace <b>Guesswork</b> &amp; <b>Manual Work</b> With A Simple 3-Step AI Store System</p>
 <h1>The Free Live Workshop That Combines <em>AI, Dropshipping &amp; Real Store Numbers</em> To Help 9-5 Professionals Start Online In 2027</h1>
@@ -46,6 +46,7 @@ land=head("Free Live Workshop: AI + Dropshipping For 9-5 Professionals | EcomWin
 <div class="vid"><video id="v" src="{VID}" poster="{IMG}poster.jpg" muted autoplay playsinline preload="metadata"></video><button class="snd" id="snd" type="button"><span>{ic('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/>')}Tap to play with sound</span></button></div>
 <div class="det"><div><small>DATE</small><b>This Week</b></div><div><small>DURATION</small><b>2 Hours</b></div><div><small>LANGUAGE</small><b>Hindi</b></div><div><small>PLATFORM</small><b>Zoom</b></div></div>
 {cta}
+<p class="urg">You pay ₹0 for this live class. Save your seat before it starts.</p>
 <!-- Countdown: set data-event to the real start time, e.g. 2027-01-03T19:00:00+05:30, and it appears by itself -->
 <div class="cd" id="cd" data-event="" hidden><div><b>00</b><small>DAYS</small></div><div><b>00</b><small>HRS</small></div><div><b>00</b><small>MIN</small></div><div><b>00</b><small>SEC</small></div></div>
 </div>
@@ -61,9 +62,9 @@ land=head("Free Live Workshop: AI + Dropshipping For 9-5 Professionals | EcomWin
 <p>Reyansh runs his own Shopify stores for the Indian market and has spent six years running Meta ads for them.</p><p>In this workshop he opens up how he works: picking the product, building the store with AI, and running the ads.</p>
 <ul><li><b>Meta Partner</b></li><li><b>Meta Tech Partner</b></li><li>₹15 Cr+ in Shopify sales across his stores</li><li>₹50 Cr+ spent on Meta ads</li><li>6 years of running Meta ads</li></ul></div></div></section>
 <section><span class="tag rv">FAQ</span><h2 class="rv">Before <em>You Decide</em></h2><div class="fq">{''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faq)}</div></section>
-<section class="end" id="end"><h2>You're One Free Seat Away From Seeing <em>How This Actually Works.</em></h2><p>Live on Zoom, in Hindi, about 2 hours. See the product, the store and the ads come together, then ask your questions.</p>{cta}</section>
+<section class="end" id="end"><h2>You're One Free Seat Away From Seeing <em>How This Actually Works.</em></h2><p>Live on Zoom, in Hindi, about 2 hours. See the product, the store and the ads come together, then ask your questions.</p><p class="urg">This week's class is free and happens live. Register now so you don't miss it.</p><div class="cd" id="cd2" hidden><div><b>00</b><small>DAYS</small></div><div><b>00</b><small>HRS</small></div><div><b>00</b><small>MIN</small></div><div><b>00</b><small>SEC</small></div></div>{cta}</section>
 {foot}
-<div class="bar" id="bar"><div><b>FREE</b><small>Live on Zoom · This week</small></div><a class="btn" href="#register">Claim My Free Seat</a></div>
+<div class="bar" id="bar"><div><b>FREE</b><small>Live class · This week</small></div><a class="btn" href="#register">Claim My Free Seat</a></div>
 <div class="modal" id="register" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mb"><button class="x" type="button" aria-label="Close">&times;</button><h2 id="mt">Register For The <em>Free Workshop</em></h2><p class="n">After submitting you will get a button to join the WhatsApp community. The workshop link is shared there.</p>
 {FORM}
 </div></div>
@@ -75,7 +76,7 @@ var v=d.getElementById('v'),s=d.getElementById('snd');s.addEventListener('click'
 var m=d.getElementById('register'),last;function close(){{m.classList.remove('on');d.body.classList.remove('lock');last&&last.focus({{preventScroll:true}})}}
 q('a[href="#register"]').forEach(function(l){{l.addEventListener('click',function(e){{e.preventDefault();last=l;v.pause();m.classList.add('on');d.body.classList.add('lock');var i=m.querySelector('input:not([type=hidden])');i&&i.focus({{preventScroll:true}})}})}});
 m.querySelector('.x').addEventListener('click',close);m.addEventListener('click',function(e){{if(e.target===m)close()}});d.addEventListener('keydown',function(e){{if(e.key==='Escape')close()}});
-var c=d.getElementById('cd'),t=Date.parse(c.getAttribute('data-event')||'');if(t>Date.now()){{c.hidden=false;var n=c.querySelectorAll('b'),k=function(){{var r=Math.max(0,Math.floor((t-Date.now())/1000));[Math.floor(r/86400),Math.floor(r/3600)%24,Math.floor(r/60)%60,r%60].forEach(function(z,i){{n[i].textContent=('0'+z).slice(-2)}})}};k();setInterval(k,1000)}}
+var c=d.getElementById('cd'),t=Date.parse(c.getAttribute('data-event')||'');if(t>Date.now()){{var c2=d.getElementById('cd2');c.hidden=c2.hidden=false;var n=c.querySelectorAll('b'),n2=c2.querySelectorAll('b'),k=function(){{var r=Math.max(0,Math.floor((t-Date.now())/1000));[Math.floor(r/86400),Math.floor(r/3600)%24,Math.floor(r/60)%60,r%60].forEach(function(z,i){{n[i].textContent=n2[i].textContent=('0'+z).slice(-2)}})}};k();setInterval(k,1000)}}
 }})();
 </script></body></html>'''
 ty=head("You're Registered | EcomWins Free Workshop","Join the WhatsApp community to get your workshop link.",'<meta name="robots" content="noindex">')+f'''

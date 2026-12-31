@@ -28,7 +28,7 @@ h1{max-width:1000px;margin:16px auto 0;font-size:clamp(30px,5vw,51px);line-heigh
 .btn{display:inline-block;margin-top:32px;padding:18px 42px;border-radius:14px;background:var(--g);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 10px 28px rgba(99,102,241,.32);transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(99,102,241,.42)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--p);outline-offset:3px}
-.cd{display:flex;justify-content:center;gap:12px;margin-top:28px}.cd[hidden]{display:none}.cd div{min-width:66px;padding:10px;border-radius:12px;background:#fff;border:1px solid #e8e7fb}.cd b{display:block;font:800 24px/1.2 Sora,sans-serif}.cd small{font-size:11px;color:var(--mut)}
+.cd{display:flex;justify-content:center;gap:12px;margin-top:28px}.cd[hidden]{display:none}.urg{margin:16px auto 0;font-weight:700;font-size:15.5px;color:#c2510c}.end .urg{color:#fbe89a}.cd div{color:var(--ink);min-width:66px;padding:10px;border-radius:12px;background:#fff;border:1px solid #e8e7fb}.cd b{display:block;font:800 24px/1.2 Sora,sans-serif}.cd small{font-size:11px;color:var(--mut)}
 .mq{padding:34px 0 38px;text-align:center;overflow:hidden}.mq p{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--mut)}
 .mv{display:flex;width:max-content;margin-top:22px;animation:mq 40s linear infinite}.ls{display:flex;align-items:center;gap:64px;padding-right:64px}.ls img{height:34px;width:auto;max-width:none}
 @keyframes mq{to{transform:translateX(-50%)}}
