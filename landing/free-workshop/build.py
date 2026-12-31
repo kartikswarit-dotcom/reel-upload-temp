@@ -79,15 +79,10 @@ m.querySelector('.x').addEventListener('click',close);m.addEventListener('click'
 var c=d.getElementById('cd'),t=Date.parse(c.getAttribute('data-event')||'');if(t>Date.now()){{var c2=d.getElementById('cd2');c.hidden=c2.hidden=false;var n=c.querySelectorAll('b'),n2=c2.querySelectorAll('b'),k=function(){{var r=Math.max(0,Math.floor((t-Date.now())/1000));[Math.floor(r/86400),Math.floor(r/3600)%24,Math.floor(r/60)%60,r%60].forEach(function(z,i){{n[i].textContent=n2[i].textContent=('0'+z).slice(-2)}})}};k();setInterval(k,1000)}}else{{var e0=0;try{{e0=+localStorage.getItem('fw35')}}catch(x){{}}if(!e0){{e0=Date.now()+2100000;try{{localStorage.setItem('fw35',e0)}}catch(x){{}}}}var h=q('.tm'),iv,f=function(){{var r=Math.ceil((e0-Date.now())/1000);h.forEach(function(z){{z.hidden=r<=0;var y=z.querySelectorAll('b'),g=('0'+Math.floor(r/60)).slice(-2)+('0'+r%60).slice(-2);for(var j=0;j<4;j++)y[j].textContent=g[j];z.querySelector('s').style.transform='scaleX('+r/2100+')'}});if(r<=0)clearInterval(iv)}};iv=setInterval(f,1000);f()}}
 }})();
 </script></body></html>'''
-ty=head("You're Registered | EcomWins Free Workshop","Join the WhatsApp community to get your workshop link.",'<meta name="robots" content="noindex">')+f'''
-<body>{nav}<div class="hero" style="padding-bottom:80px"><span class="tag">One last step</span><h1>You're In. Now <em>Join The WhatsApp Community</em></h1>
-<p class="sub">The Zoom link, date and reminders are shared only there, so join before you close this page.</p>
-<a class="btn" style="background:#128c4a;box-shadow:0 10px 28px rgba(18,140,74,.3)" href="{WA}" target="_blank" rel="noopener">Join The WhatsApp Community</a>
-<div class="list"><div class="l l1"><h3>1. Join the community</h3><p>Tap the button above.</p></div><div class="l l2"><h3>2. Watch for the workshop link</h3><p>It is a live session on Zoom, in Hindi, about 2 hours.</p></div><div class="l l3"><h3>3. Keep a pen and paper ready</h3><p>The recording is not shared, so attend it live.</p></div></div></div>{foot.replace('130px','40px')}</body></html>'''
 PX="""<!-- Meta Pixel -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1588407769616438');fbq('track','PageView');LEAD</script>"""
 LEAD="(function(){var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!n||n.type==='navigate')fbq('track','Lead')})();"
-open('landing.html','w').write(land.replace('</head>',PX.replace('LEAD','')+'</head>',1));open('thank-you.html','w').write(ty.replace('</head>',PX.replace('LEAD',LEAD)+'</head>',1))
+open('landing.html','w').write(land.replace('</head>',PX.replace('LEAD','')+'</head>',1));open('thank-you.html','w').write(open('thank-you.src.html').read())
 for n in('privacy','terms'):
     s=open(f'/mnt/project-files/landing-page/policies/{n}.html').read()
     b=re.search(r'<main>([\s\S]*?)</main>',s).group(1)
