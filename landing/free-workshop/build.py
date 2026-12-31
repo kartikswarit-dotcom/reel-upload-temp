@@ -83,7 +83,10 @@ ty=head("You're Registered | EcomWins Free Workshop","Join the WhatsApp communit
 <p class="sub">The Zoom link, date and reminders are shared only there, so join before you close this page.</p>
 <a class="btn" style="background:#128c4a;box-shadow:0 10px 28px rgba(18,140,74,.3)" href="{WA}" target="_blank" rel="noopener">Join The WhatsApp Community</a>
 <div class="list"><div class="l l1"><h3>1. Join the community</h3><p>Tap the button above.</p></div><div class="l l2"><h3>2. Watch for the workshop link</h3><p>It is a live session on Zoom, in Hindi, about 2 hours.</p></div><div class="l l3"><h3>3. Keep a pen and paper ready</h3><p>The recording is not shared, so attend it live.</p></div></div></div>{foot.replace('130px','40px')}</body></html>'''
-open('landing.html','w').write(land);open('thank-you.html','w').write(ty)
+PX="""<!-- Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1588407769616438');fbq('track','PageView');LEAD</script>"""
+LEAD="(function(){var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!n||n.type==='navigate')fbq('track','Lead')})();"
+open('landing.html','w').write(land.replace('</head>',PX.replace('LEAD','')+'</head>',1));open('thank-you.html','w').write(ty.replace('</head>',PX.replace('LEAD',LEAD)+'</head>',1))
 for n in('privacy','terms'):
     s=open(f'/mnt/project-files/landing-page/policies/{n}.html').read()
     b=re.search(r'<main>([\s\S]*?)</main>',s).group(1)
