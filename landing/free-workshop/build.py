@@ -15,7 +15,7 @@ foot=f'''<footer><span class="logo">ecom<b>wins</b></span>
 <p>Email us: <a href="mailto:helpecomwins@gmail.com">helpecomwins@gmail.com</a></p>
 <p><a href="{P}privacy">Privacy Policy</a> &nbsp;|&nbsp; <a href="{P}terms">Terms &amp; Conditions</a></p>
 <p>Earnings disclaimer: any sales figures on this page or in the video are shown for illustration. They are sales, not profit, and not a promise of what you will earn. Selling online takes work, time, skill and money for ads, and many people who start do not make a profit. This workshop is educational and is not financial advice. We may offer a paid program during or after it, and you are free to say no.</p>
-<p>This site is not part of the Facebook website or Meta Platforms, Inc., and is not endorsed by Meta in any way. All logos and trademarks belong to their owners. We are not affiliated with or endorsed by them.</p>
+<p>This site is not part of the Facebook website or Meta Platforms, Inc., and is not endorsed by Meta in any way. All logos and trademarks belong to their owners. None of these companies endorses this workshop.</p>
 <p>© 2026 EcomWins, a division of Hubbazzar. All rights reserved.</p></footer>'''
 def ic(p): return f'<svg viewBox="0 0 24 24" aria-hidden="true">{p}</svg>'
 who=[('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 13h18"/>','You Have A 9-To-5 Job','You want to build something of your own in the evenings, without leaving the salary you depend on.'),
@@ -59,7 +59,7 @@ land=head("Free Live Workshop: AI + Dropshipping For 9-5 Professionals | EcomWin
 <section class="alt"><span class="tag rv">Your mentor</span><h2 class="rv">Meet <em>Your Mentor</em></h2>
 <div class="men rv"><img src="{IMG}host.jpg" alt="Reyansh Kumar" width="840" height="1120"><div><h3>Reyansh Kumar</h3><p class="r">Your Host At EcomWins | 6 Years Of Running Meta Ads</p>
 <p>Reyansh runs his own Shopify stores for the Indian market and has spent six years running Meta ads for them.</p><p>In this workshop he opens up how he works: picking the product, building the store with AI, and running the ads.</p>
-<ul><li>₹15 Cr+ in Shopify sales across his stores</li><li>₹50 Cr+ spent on Meta ads</li><li>6 years of running Meta ads</li></ul></div></div></section>
+<ul><li><b>Meta Partner</b></li><li><b>Meta Tech Partner</b></li><li>₹15 Cr+ in Shopify sales across his stores</li><li>₹50 Cr+ spent on Meta ads</li><li>6 years of running Meta ads</li></ul></div></div></section>
 <section><span class="tag rv">FAQ</span><h2 class="rv">Before <em>You Decide</em></h2><div class="fq">{''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faq)}</div></section>
 <section class="end" id="end"><h2>You're One Free Seat Away From Seeing <em>How This Actually Works.</em></h2><p>Live on Zoom, in Hindi, about 2 hours. See the product, the store and the ads come together, then ask your questions.</p>{cta}</section>
 {foot}
