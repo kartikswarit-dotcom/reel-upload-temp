@@ -38,13 +38,13 @@ mq='<div class="ls">'+''.join(f'<img src="{IMG}logos/{k}.png" alt="{a}" height="
 land=head("Free Live Workshop: AI + Dropshipping For 9-5 Professionals | EcomWins","A free live workshop in Hindi on starting an online store with AI: product research, store, Meta ads and your first order.",f'<meta property="og:title" content="Free Live Workshop: Start Your Online Store With AI"><meta property="og:image" content="{IMG}poster.jpg">')+f'''
 <body>{nav}
 <div class="hero" id="hero">
-<span class="note">Free live class on Friday, 1 January 2027. Register before it starts</span><br>
-<span class="tag">Free live workshop · 1 January 2027</span>
+<span class="note">Free live class on <span class="dl">Friday, 1 January 2027</span>. Register before it starts</span><br>
+<span class="tag"><span>Free live workshop · <span class="dm">1 January 2027</span></span></span>
 <p class="pre">Replace <b>Guesswork</b> &amp; <b>Manual Work</b> With A Simple 3-Step AI Store System</p>
 <h1>The Free Live Workshop That Combines <em>AI, Dropshipping &amp; Real Store Numbers</em> To Help 9-5 Professionals Start Online In 2027</h1>
 <p class="sub">See how AI helps with your product research, store design and ad creatives, so you don't have to <b>figure it out alone</b> or <b>hire a team</b></p>
 <div class="vid"><video id="v" src="{VID}" poster="{IMG}poster.jpg" muted autoplay playsinline preload="metadata"></video><button class="snd" id="snd" type="button"><span>{ic('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/>')}Tap to play with sound</span></button></div>
-<div class="det"><div><small>DATE</small><b>Fri, 1 Jan</b></div><div><small>DURATION</small><b>2 Hours</b></div><div><small>LANGUAGE</small><b>Hindi</b></div><div><small>PLATFORM</small><b>Zoom</b></div></div>
+<div class="det"><div><small>DATE</small><b class="ds">Fri, 1 Jan</b></div><div><small>DURATION</small><b>2 Hours</b></div><div><small>LANGUAGE</small><b>Hindi</b></div><div><small>PLATFORM</small><b>Zoom</b></div></div>
 {cta}
 <div class="tm" hidden><div class="tt" role="timer"><b>3</b><b>5</b><i>:</i><b>0</b><b>0</b></div><p>Complete your<br>free registration</p><s></s></div>
 <!-- Countdown: set data-event to the real start time, e.g. 2027-01-03T19:00:00+05:30, and it appears by itself -->
@@ -62,9 +62,9 @@ land=head("Free Live Workshop: AI + Dropshipping For 9-5 Professionals | EcomWin
 <p>Reyansh runs his own Shopify stores for the Indian market and has spent six years running Meta ads for them.</p><p>In this workshop he opens up how he works: picking the product, building the store with AI, and running the ads.</p>
 <ul><li>₹15 Cr+ in Shopify sales across his stores</li><li>₹50 Cr+ spent on Meta ads</li><li>6 years of running Meta ads</li></ul></div></div></section>
 <section><span class="tag rv">FAQ</span><h2 class="rv">Before <em>You Decide</em></h2><div class="fq">{''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faq)}</div></section>
-<section class="end" id="end"><h2>You're One Free Seat Away From Seeing <em>How This Actually Works.</em></h2><p>Live on Zoom, in Hindi, about 2 hours. See the product, the store and the ads come together, then ask your questions.</p><p class="urg">The class on Friday, 1 January 2027 is free and happens live. Register now so you don't miss it.</p><div class="tm" hidden><div class="tt" role="timer"><b>3</b><b>5</b><i>:</i><b>0</b><b>0</b></div><p>Complete your<br>free registration</p><s></s></div><div class="cd" id="cd2" hidden><div><b>00</b><small>DAYS</small></div><div><b>00</b><small>HRS</small></div><div><b>00</b><small>MIN</small></div><div><b>00</b><small>SEC</small></div></div>{cta}</section>
+<section class="end" id="end"><h2>You're One Free Seat Away From Seeing <em>How This Actually Works.</em></h2><p>Live on Zoom, in Hindi, about 2 hours. See the product, the store and the ads come together, then ask your questions.</p><p class="urg">The class on <span class="dl">Friday, 1 January 2027</span> is free and happens live. Register now so you don't miss it.</p><div class="tm" hidden><div class="tt" role="timer"><b>3</b><b>5</b><i>:</i><b>0</b><b>0</b></div><p>Complete your<br>free registration</p><s></s></div><div class="cd" id="cd2" hidden><div><b>00</b><small>DAYS</small></div><div><b>00</b><small>HRS</small></div><div><b>00</b><small>MIN</small></div><div><b>00</b><small>SEC</small></div></div>{cta}</section>
 {foot}
-<div class="bar" id="bar"><div><b>FREE</b><small>Live class · Fri, 1 Jan</small></div><a class="btn" href="#register">Claim My Free Seat</a></div>
+<div class="bar" id="bar"><div><b>FREE</b><small>Live class · <span class="ds">Fri, 1 Jan</span></small></div><a class="btn" href="#register">Claim My Free Seat</a></div>
 <div class="modal" id="register" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mb"><button class="x" type="button" aria-label="Close">&times;</button><h2 id="mt">Register For The <em>Free Workshop</em></h2><p class="n">After submitting you will get a button to join the WhatsApp community. The workshop link is shared there.</p>
 {FORM}
 </div></div>
@@ -78,7 +78,12 @@ q('a[href="#register"]').forEach(function(l){{l.addEventListener('click',functio
 m.querySelector('.x').addEventListener('click',close);m.addEventListener('click',function(e){{if(e.target===m)close()}});d.addEventListener('keydown',function(e){{if(e.key==='Escape')close()}});
 var c=d.getElementById('cd'),t=Date.parse(c.getAttribute('data-event')||'');if(t>Date.now()){{var c2=d.getElementById('cd2');c.hidden=c2.hidden=false;var n=c.querySelectorAll('b'),n2=c2.querySelectorAll('b'),k=function(){{var r=Math.max(0,Math.floor((t-Date.now())/1000));[Math.floor(r/86400),Math.floor(r/3600)%24,Math.floor(r/60)%60,r%60].forEach(function(z,i){{n[i].textContent=n2[i].textContent=('0'+z).slice(-2)}})}};k();setInterval(k,1000)}}else{{var e0=0;try{{e0=+localStorage.getItem('fw35')}}catch(x){{}}if(!e0){{e0=Date.now()+2100000;try{{localStorage.setItem('fw35',e0)}}catch(x){{}}}}var h=q('.tm'),iv,f=function(){{var r=Math.ceil((e0-Date.now())/1000);h.forEach(function(z){{z.hidden=r<=0;var y=z.querySelectorAll('b'),g=('0'+Math.floor(r/60)).slice(-2)+('0'+r%60).slice(-2);for(var j=0;j<4;j++)y[j].textContent=g[j];z.querySelector('s').style.transform='scaleX('+r/2100+')'}});if(r<=0)clearInterval(iv)}};iv=setInterval(f,1000);f()}}
 }})();
-</script></body></html>'''
+</script>
+<script>/* Class date: moves to the next day at midnight India time, never earlier than 1 Jan 2027 */
+(function(){{var D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function s(c,t){{var e=document.querySelectorAll('.'+c),i;for(i=0;i<e.length;i++)if(e[i].textContent!==t)e[i].textContent=t}}
+function u(){{var x=new Date(Math.max(Date.now()+198e5,Date.UTC(2027,0,1))),w=D[x.getUTCDay()],n=x.getUTCDate(),m=M[x.getUTCMonth()],l=n+' '+m+' '+x.getUTCFullYear();s('dl',w+', '+l);s('dm',l);s('ds',w.slice(0,3)+', '+n+' '+m.slice(0,3))}}
+u();setInterval(u,30000)}})();</script></body></html>'''
 PX="""<!-- Meta Pixel -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1588407769616438');fbq('track','PageView');LEAD</script>"""
 LEAD="(function(){var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(!n||n.type==='navigate')fbq('track','Lead')})();"
