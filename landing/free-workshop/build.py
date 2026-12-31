@@ -46,7 +46,6 @@ land=head("Free Live Workshop: AI + Dropshipping For 9-5 Professionals | EcomWin
 <div class="vid"><video id="v" src="{VID}" poster="{IMG}poster.jpg" muted autoplay playsinline preload="metadata"></video><button class="snd" id="snd" type="button"><span>{ic('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/>')}Tap to play with sound</span></button></div>
 <div class="det"><div><small>DATE</small><b>This Week</b></div><div><small>DURATION</small><b>2 Hours</b></div><div><small>LANGUAGE</small><b>Hindi</b></div><div><small>PLATFORM</small><b>Zoom</b></div></div>
 {cta}
-<p class="urg">You pay ₹0 for this live class. Save your seat before it starts.</p>
 <!-- Countdown: set data-event to the real start time, e.g. 2027-01-03T19:00:00+05:30, and it appears by itself -->
 <div class="cd" id="cd" data-event="" hidden><div><b>00</b><small>DAYS</small></div><div><b>00</b><small>HRS</small></div><div><b>00</b><small>MIN</small></div><div><b>00</b><small>SEC</small></div></div>
 </div>
@@ -58,9 +57,9 @@ land=head("Free Live Workshop: AI + Dropshipping For 9-5 Professionals | EcomWin
 <section><span class="tag rv">Curriculum</span><h2 class="rv">What You Will <em>Learn In This Workshop</em></h2>
 <div class="list">{''.join(f'<div class="l l{i+1} rv"><h3>{a}</h3><p>{b}</p></div>' for i,(a,b) in enumerate(learn))}</div>{cta}</section>
 <section class="alt"><span class="tag rv">Your mentor</span><h2 class="rv">Meet <em>Your Mentor</em></h2>
-<div class="men rv"><img src="{IMG}host.jpg" alt="Reyansh Kumar" width="840" height="1120"><div><h3>Reyansh Kumar</h3><p class="r">Your Host At EcomWins | 6 Years Of Running Meta Ads</p>
+<div class="men rv"><img src="{IMG}host.jpg" alt="Reyansh Kumar" width="840" height="1120"><div><h3>Reyansh Kumar</h3><p class="r">Your Host At EcomWins | 6 Years Of Running Meta Ads</p><div class="crd"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><span><b>Meta Tech Provider</b><small>WhatsApp API services</small></span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg><span><b>₹50 Cr+</b><small>Spent on Meta ads</small></span></div></div>
 <p>Reyansh runs his own Shopify stores for the Indian market and has spent six years running Meta ads for them.</p><p>In this workshop he opens up how he works: picking the product, building the store with AI, and running the ads.</p>
-<ul><li><b>Meta Partner</b></li><li><b>Meta Tech Partner</b></li><li>₹15 Cr+ in Shopify sales across his stores</li><li>₹50 Cr+ spent on Meta ads</li><li>6 years of running Meta ads</li></ul></div></div></section>
+<ul><li><b>Meta Partner</b></li><li>₹15 Cr+ in Shopify sales across his stores</li><li>6 years of running Meta ads</li></ul></div></div></section>
 <section><span class="tag rv">FAQ</span><h2 class="rv">Before <em>You Decide</em></h2><div class="fq">{''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faq)}</div></section>
 <section class="end" id="end"><h2>You're One Free Seat Away From Seeing <em>How This Actually Works.</em></h2><p>Live on Zoom, in Hindi, about 2 hours. See the product, the store and the ads come together, then ask your questions.</p><p class="urg">This week's class is free and happens live. Register now so you don't miss it.</p><div class="cd" id="cd2" hidden><div><b>00</b><small>DAYS</small></div><div><b>00</b><small>HRS</small></div><div><b>00</b><small>MIN</small></div><div><b>00</b><small>SEC</small></div></div>{cta}</section>
 {foot}
