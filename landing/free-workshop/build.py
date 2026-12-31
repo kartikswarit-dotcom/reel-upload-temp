@@ -2,7 +2,7 @@ import re,sys
 css=open('style.css').read()
 VID='https://videos.flexifunnels.io/18643/videos/vsl-workshop_2aetojum.mp4'
 IMG=sys.argv[1]; TY=sys.argv[2]; P=sys.argv[3]; FORM=open(sys.argv[4]).read() if len(sys.argv)>4 else '<!--FLEXI_LEAD_FORM: first_name, email, phone, city, occupation, joined_course_before, open_to_invest-->'
-WA='https://chat.whatsapp.com/JPeX0zzngeEEF6xUmFqgQl'
+WA='https://chat.whatsapp.com/FkYHSReelBqHAI5klgRWTz'
 def head(t,d,extra=''):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
